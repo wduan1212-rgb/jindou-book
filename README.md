@@ -9,6 +9,12 @@
 - 打包需要 Python 3、imageio-ffmpeg 和 Node.js。运行 `python3 package.py local` 生成 `release/local/jindou.zip`。发布目录、预览二维码和回执仅在本机保留。
 - 浏览器测试使用 Chrome 和本机 MiniTool CLI 自带的 playwright-core，脚本默认从 `~/.local/lib/node_modules/@skillbuilder/minitool-cli/node_modules/` 加载。运行 `node memo-check.cjs` 和 `node swipe-check.cjs` 检查备注与滑动。
 
+## 开源许可
+
+本项目的源代码、测试与构建脚本采用 [MIT 许可](LICENSE)。复用或分发代码时请保留版权声明和许可文本。
+
+金豆记账的品牌标识、封面、头像、插画和图标（包括 `branding/`、`web/` 下的图片文件及代码内嵌的图像素材）不在上述许可范围内。发布自己的版本时，请替换这些素材或另行取得授权。
+
 ## 版本记录
 
 1.0.3 已通过真机预览并提交小红书审核。以下为历史开发记录，文中的发布文件路径仅在开发机使用。
