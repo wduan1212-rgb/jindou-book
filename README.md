@@ -2,6 +2,11 @@
 
 面向小红书的情绪记账小工具，支持收支记录、退款、预算、分类统计与攒钱养猫。
 
+## 金豆系列
+
+- [金豆回本](https://github.com/wduan1212-rgb/jindou-payback) 记录买来的物品用了多少次，看看每次使用的成本。
+- [金豆冰箱贴](https://github.com/wduan1212-rgb/jindou-fridge) 把旅行照片做成冰箱贴，布置自己的 3D 厨房。
+
 ## 快速开始
 
 - 打开 [示例账本](示例账本.html) 体验内置数据。直接打开 `web/index.html` 使用独立的本地账本。
