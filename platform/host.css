@@ -1,0 +1,6 @@
+:root{--host-top:64px;--bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+main{padding-top:var(--host-top);padding-bottom:calc(102px + var(--bottom))}
+.sheet{max-height:calc(100vh - var(--host-top));padding-bottom:calc(16px + var(--bottom))}
+nav{padding-bottom:calc(10px + var(--bottom))}
+@supports(height:100dvh){.sheet{max-height:calc(100dvh - var(--host-top))}}
+@supports not (inset:0){.roomArt,.glimmer,.cardView,.wall,.donut>div,.noteHero:before,.meter i{top:0;left:0;right:0;bottom:0}.wall{bottom:25%}.tabs button+button{margin-left:6px}.ear,.head{transform-box:view-box}.grid,.calMonths,.keys,.avatars{grid-gap:6px}}

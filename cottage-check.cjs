@@ -1,0 +1,14 @@
+const {chromium}=require(process.env.HOME+'/.local/lib/node_modules/@skillbuilder/minitool-cli/node_modules/playwright-core');
+const assert=require('node:assert');
+(async()=>{const browser=await chromium.launch({channel:'chrome'});try{
+const p=await browser.newPage({viewport:{width:390,height:844}});const errors=[];p.on('pageerror',e=>{errors.push(e);console.log(e.message)});p.setDefaultTimeout(3000);
+const click=a=>p.locator('[data-act="'+a+'"]').first().click(),fill=(a,v)=>p.fill('#'+a,v),shot=name=>p.screenshot({path:name+'.png'}),data=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('moodbook-v1-own')));
+await p.goto('file://'+__dirname+'/web/index.html?demo=1');
+await click('page:3');await click('room');await click('try');await shot('cottage');await click('stroke');await click('page:3');await click('typePick');await click('chooseType:6');await click('saveType');await click('page:0');await click('page:2');await p.click('summary');await p.locator('.insights').scrollIntoViewIfNeeded();await shot('insight');
+await click('poster');await p.waitForSelector('#download[href]');assert((await p.innerText('.sheet')).includes('＋ 在海报'));await click('shareType');await p.waitForSelector('#download[href]');assert((await p.innerText('.sheet')).includes('INFP'));await click('close');
+await click('page:3');await p.goto('file://'+__dirname+'/web/index.html');await click('page:3');await click('bank');await click('create');await fill('wish','旅行');await fill('target','100');await click('createSave');await click('close');await click('plan');await click('newPlan');await fill('wish','看海');await fill('target','100');await click('createSave');
+for(const [v,level] of [[10,1],[40,2],[50,3]]){await fill('fund',String(v));await click('move');assert.equal((await data()).home.level,level)}
+await click('take');await fill('fund','100');await click('move');await click('close');await click('reflect:1');await click('page:3');await click('room');await click('toggle:1');await click('rename');await fill('catname','糯米');await click('saveName');await p.reload();await click('page:3');await click('room');const h=(await data()).home;assert.equal(h.level,3);assert.equal(h.name,'糯米');assert.equal(h.plan.reflection,'刚刚好');assert.equal(h.type,'');assert.equal(h.off[1],true);await click('toggle:1');await click('page:3');await click('typePick');await click('chooseType:3');await click('saveType');await click('page:3');await click('typePick');await click('clearType');assert.equal((await data()).home.type,'');
+for(const width of [320,430]){await p.setViewportSize({width,height:740});for(const a of ['page:0','page:3','room','bank','page:0','page:2','page:3']){await click(a);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}}
+assert.deepEqual(errors,[]);console.log('Cottage PASS')
+}finally{await browser.close()}})()

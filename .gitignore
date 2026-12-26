@@ -1,0 +1,12 @@
+/release/
+/*.png
+*.zip
+*.log
+.DS_Store
+node_modules/
+__pycache__/
+.env
+.env.*
+*.pem
+*.key
+session.json
